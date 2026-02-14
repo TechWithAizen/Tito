@@ -1,0 +1,152 @@
+:root {
+    --bg-color: #fdf2f4;
+    --paper: #ffffff;
+    --seal-red: #a31d1d;
+    --env-color: #f4abb7;
+    --env-shadow: #e094a1;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Envelope Styling */
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: var(--env-color);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.flap {
+    position: absolute;
+    top: 0; width: 0; height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid var(--env-shadow);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+.envelope-front {
+    position: absolute;
+    width: 0; height: 0;
+    border-left: 140px solid var(--env-color);
+    border-right: 140px solid var(--env-color);
+    border-bottom: 90px solid var(--env-shadow);
+    border-top: 90px solid transparent;
+    bottom: 0;
+    z-index: 3;
+}
+
+.seal-name {
+    position: absolute;
+    top: 60px; left: 100px;
+    width: 70px; height: 70px;
+    background: var(--seal-red);
+    border-radius: 50%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: opacity 0.3s;
+}
+
+.envelope-sender {
+    position: absolute;
+    top: 15px; right: 75px; /* Positions it near the bottom of the envelope */
+    width: 100%;
+    text-align: center;
+    color: #a31d1d; /* Matches your seal color */
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    z-index: 4; /* Keeps it above the envelope back but below the front pocket */
+    opacity: 0.8;
+    pointer-events: none; /* So it doesn't interfere with clicking the envelope */
+}
+
+/* Optional: Hide the "From" text when the letter modal is shown 
+   to keep the background clean */
+.envelope-wrapper.open .envelope-sender {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Envelope Animation */
+.envelope-wrapper.open .flap { transform: rotateX(180deg); }
+.envelope-wrapper.open .seal-name { opacity: 0; }
+
+/* LETTER MODAL (THE NEW BOX) */
+.letter-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Dim background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.modal-content {
+    background: var(--paper);
+    width: 90%;
+    max-width: 350px;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    text-align: center;
+    transform: scale(0.7);
+    transition: all 0.4s ease;
+}
+
+.letter-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-modal.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h3 { color: var(--seal-red); margin-top: 0; }
+.modal-content p { line-height: 1.6; font-size: 15px; color: #333; }
+
+.close-btn {
+    position: absolute;
+    top: 15px; right: 15px;
+    background: #f0f0f0;
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    color: #666;
+}
+
+/* Background Hearts */
+.heart-particle {
+    position: absolute;
+    background: #f1a7b4;
+    clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+}
